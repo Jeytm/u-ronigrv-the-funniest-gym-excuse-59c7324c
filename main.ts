@@ -8,8 +8,11 @@ const EXCUSE =
   "Can't make the gym today — my pre-workout kicked in on the drive over, so I did three sets of aggressively nodding at red lights and logged it as cardio.";
 
 const line = EXCUSE.trim();
-if (line.length < 1 || line.length > 200) {
-  throw new Error(`entry must be 1-200 chars, got ${line.length}`);
+// Count code points (not UTF-16 units) so the check matches the gate's
+// "1 to 200 characters" rule even for characters outside the BMP.
+const len = [...line].length;
+if (len < 1 || len > 200) {
+  throw new Error(`entry must be 1-200 chars, got ${len}`);
 }
 if (line.includes("\n")) {
   throw new Error("entry must be a single line");
